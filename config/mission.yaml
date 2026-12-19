@@ -1,0 +1,8 @@
+# Parameter mission_manager
+frame_id: map
+goal_timeout: 120.0     # s, batas waktu tiap titik
+max_retries: 1          # percobaan ulang bila goal gagal
+dwell_time: 1.0         # s, jeda di tiap titik patroli
+return_home: true
+auto_start: true        # mulai otomatis; false = tunggu service /start_patrol
+danger_hold_time: 3.0   # s, tunda goal baru selama rintangan DANGER

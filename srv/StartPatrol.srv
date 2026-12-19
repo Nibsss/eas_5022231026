@@ -1,0 +1,8 @@
+# Memulai patroli. Bila points kosong, titik dibaca dari parameter ~patrol_points (YAML).
+geometry_msgs/Pose2D[] points   # titik patroli (x, y, theta) pada frame map
+string[] names                  # nama titik/ruangan (opsional, panjang = points)
+bool return_home                # kembali ke titik awal setelah titik terakhir
+---
+bool success
+string message
+int32 num_points

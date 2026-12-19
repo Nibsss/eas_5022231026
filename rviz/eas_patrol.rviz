@@ -1,0 +1,104 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Plane Cell Count: 20
+      Cell Size: 1
+      Color: 160; 160; 164
+      Alpha: 0.3
+    - Class: rviz/Map
+      Name: Map
+      Enabled: true
+      Topic: /map
+      Alpha: 0.8
+      Color Scheme: map
+    - Class: rviz/Map
+      Name: Global Costmap
+      Enabled: false
+      Topic: /move_base/global_costmap/costmap
+      Alpha: 0.4
+      Color Scheme: costmap
+    - Class: rviz/Map
+      Name: Local Costmap
+      Enabled: false
+      Topic: /move_base/local_costmap/costmap
+      Alpha: 0.5
+      Color Scheme: costmap
+    - Class: rviz/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Robot Description: robot_description
+    - Class: rviz/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic: /scan
+      Size (m): 0.04
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+    - Class: rviz/PoseArray
+      Name: AMCL Particles
+      Enabled: false
+      Topic: /particlecloud
+      Color: 0; 192; 0
+      Arrow Length: 0.1
+    - Class: rviz/Path
+      Name: Global Plan
+      Enabled: true
+      Topic: /move_base/NavfnROS/plan
+      Color: 0; 0; 255
+      Line Width: 0.03
+    - Class: rviz/Path
+      Name: Local Plan
+      Enabled: false
+      Topic: /move_base/DWAPlannerROS/local_plan
+      Color: 255; 255; 0
+    - Class: rviz/Path
+      Name: Jalur Robot (AMCL)
+      Enabled: true
+      Topic: /patrol_path
+      Color: 255; 0; 255
+      Line Style: Billboards
+      Line Width: 0.04
+    - Class: rviz/Path
+      Name: Jalur Odometri
+      Enabled: false
+      Topic: /odom_path
+      Color: 0; 255; 255
+    - Class: rviz/MarkerArray
+      Name: Titik Patroli
+      Enabled: true
+      Marker Topic: /patrol_markers
+    - Class: rviz/TF
+      Name: TF
+      Enabled: false
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 10
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/SetInitialPose
+      Topic: /initialpose
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+    - Class: rviz/Measure
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Name: Current View
+      Scale: 60
+      X: 0
+      Y: 0
+      Angle: 0
+Window Geometry:
+  Height: 900
+  Width: 1400

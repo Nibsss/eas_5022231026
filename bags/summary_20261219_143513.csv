@@ -1,0 +1,11 @@
+metric,value
+state,FINISHED
+duration_s,199.7
+distance_amcl_m,38.82
+distance_odom_m,38.56
+min_obstacle_m,0.278
+points_reached,4/4
+point_P1_R2_tengah,REACHED
+point_P2_R3_timur_laut,REACHED
+point_P3_R5_tenggara,REACHED
+point_P4_R1_barat_laut,REACHED

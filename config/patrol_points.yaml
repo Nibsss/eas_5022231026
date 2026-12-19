@@ -1,0 +1,11 @@
+# Titik patroli pada frame map (x, y [m], theta [rad]) - peta maps/map.yaml (Soal 3).
+# Pembagian ruang (sumbu peta: +x = timur, +y = utara):
+#   R1 barat laut, R2 tengah, R3 timur laut, R4 barat daya, R5 tenggara.
+# Dapat diganti tanpa mengubah kode: edit berkas ini atau panggil service /start_patrol.
+patrol_points:
+  - {name: "P1_R2_tengah",     x:  1.00, y:  4.00, theta:  1.57}
+  - {name: "P2_R3_timur_laut", x:  5.00, y:  3.00, theta:  0.00}
+  - {name: "P3_R5_tenggara",   x:  6.00, y: -1.50, theta: -1.57}
+  - {name: "P4_R1_barat_laut", x: -2.50, y:  1.00, theta:  3.14}
+# Fallback titik awal bila /amcl_pose belum tersedia (pose robot di akhir pemetaan)
+home: {x: 1.21, y: 1.58, theta: -1.71}

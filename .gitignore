@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+bags/*.bag
+bags/*.active
+bags/*.orig.*

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Merekam misi patroli (Soal 4) -->
+<launch>
+  <arg name="bag" default="$(find eas_5022231026)/bags/mission"/>
+  <node pkg="rosbag" type="record" name="record_mission"
+        args="-O $(arg bag) /odom /amcl_pose /scan /cmd_vel /tf /tf_static /mission_status /obstacle_status /patrol_path /move_base/NavfnROS/plan"/>
+</launch>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  Soal 3: pemetaan turtlebot3_house dengan gmapping + perekaman rosbag.
+  Gazebo dan teleop dijalankan terpisah:
+    roslaunch turtlebot3_gazebo turtlebot3_house.launch
+    rosrun turtlebot3_teleop turtlebot3_teleop_key
+  Simpan peta setelah selesai:
+    rosrun map_server map_saver -f $(rospack find eas_5022231026)/maps/map
+-->
+<launch>
+  <arg name="model" default="$(optenv TURTLEBOT3_MODEL burger)"/>
+  <arg name="record" default="true"/>
+  <arg name="bag" default="$(find eas_5022231026)/bags/mapping"/>
+  <arg name="open_rviz" default="false"/>
+
+  <include file="$(find turtlebot3_bringup)/launch/turtlebot3_remote.launch">
+    <arg name="model" value="$(arg model)"/>
+  </include>
+
+  <node pkg="gmapping" type="slam_gmapping" name="turtlebot3_slam_gmapping" output="screen">
+    <rosparam command="load" file="$(find eas_5022231026)/config/gmapping.yaml"/>
+  </node>
+
+  <node if="$(arg record)" pkg="rosbag" type="record" name="record_mapping"
+        args="-O $(arg bag) /scan /odom /tf /tf_static"/>
+
+  <node if="$(arg open_rviz)" pkg="rviz" type="rviz" name="rviz" required="false"
+        args="-d $(find turtlebot3_slam)/rviz/turtlebot3_gmapping.rviz"/>
+</launch>
